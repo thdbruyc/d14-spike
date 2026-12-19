@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>D14 spike – player app connection</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root { --border: #8886; }
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 1rem; max-width: 42rem; }
+  h1 { font-size: 1.3rem; margin: 0 0 .25rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; margin: .75rem 0; }
+  td { border: 1px solid var(--border); padding: .25rem .4rem; vertical-align: top; word-break: break-word; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  label { display: block; margin: .4rem 0; }
+  input { font: inherit; padding: .4rem; width: 100%; box-sizing: border-box; }
+  button { font: inherit; padding: .55rem .9rem; margin: .25rem .25rem .25rem 0; }
+  pre { white-space: pre-wrap; border: 1px solid var(--border); padding: .5rem; min-height: 9rem; font-size: .85rem; }
+  .note { font-size: .9rem; opacity: .85; }
+</style>
+</head>
+<body>
+<h1>D14 spike: player app connection</h1>
+<p class="note">Tests whether this https page can open a connection to the host program on the local
+network. When the browser asks to allow access to devices on your local network, choose <b>Allow</b>.</p>
+
+<table id="info"></table>
+
+<label>Host address (IP address shown by the host program)
+  <input id="host" inputmode="decimal" autocomplete="off" placeholder="192.168.1.5">
+</label>
+<label>Port <input id="port" inputmode="numeric" value="5000"></label>
+<label>Token <input id="token" value="spike"></label>
+
+<div>
+  <button id="btnWs">1. Connect (WebSocket)</button>
+  <button id="btnFetch">2. Fetch /ping</button>
+  <button id="btnPerm">3. Check permissions</button>
+  <button id="btnCopy">Copy results</button>
+</div>
+
+<pre id="log"></pre>
+<script src="app.js"></script>
+</body>
+</html>
